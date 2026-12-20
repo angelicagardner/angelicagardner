@@ -26,18 +26,6 @@ jobs:
           git add README.md
           git commit -m "Synced and updated with user's goodreads book lists"
           git push
-
-  metrics-isocalendar:
-    needs: goodreads
-    runs-on: ubuntu-latest
-    steps:
-    - uses: lowlighter/metrics@latest
-      with:
-        filename: metrics-isocalendar.svg
-        token: ${{ secrets.METRICS_TOKEN }}
-        base: ""
-        plugin_isocalendar: yes
-        plugin_isocalendar_duration: full-year
   
   metrics-languages:
     needs: goodreads
