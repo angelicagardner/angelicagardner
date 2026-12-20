@@ -71,7 +71,7 @@ def parse_books(markup: str) -> list[dict]:
 def render(books: list[dict]) -> str:
     lines = []
     for b in books:
-        line = f"- [{b['title']}]({b['url']})"
+        line = f"- \u200e[{b['title']}]({b['url']})"
         if b["author"]:
             line += f" by {b['author']}"
         lines.append(line)
