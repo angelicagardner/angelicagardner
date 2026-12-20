@@ -9,12 +9,23 @@ on:
 jobs:
   goodreads:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: zwacky/goodreads-profile-workflow@main
-        with:
-          goodreads_user_id: "152411532"
-          shelf: "currently-reading"
+      - name: Update Goodreads list in README
+        run: python3 .github/scripts/update_goodreads.py 152411532 --shelf currently-reading --max 10
+      - name: Commit if changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "goodreads-books-bot"
+          git config user.email "goodreads-books-bot@users.noreply.github.com"
+          git add README.md
+          git commit -m "Synced and updated with user's goodreads book lists"
+          git push
 
   metrics-isocalendar:
     needs: goodreads
