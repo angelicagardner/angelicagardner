@@ -16,10 +16,6 @@ I'm [Angelica](https://angelicagardner.com/). This is my digital workbench to tr
 
 ## 📊 Metrics
 
-#### 3D Visualization of Contribution Graph
-
-<img src="https://github.com/angelicagardner/angelicagardner/blob/main/metrics-isocalendar.svg" width="550" style="max-width: 100%;" alt="Programming languages" />
-
 #### Languages Activity
 
 <img src="https://github.com/angelicagardner/angelicagardner/blob/main/metrics-languages.svg" width="500" style="max-width: 100%;" alt="Programming languages" />
